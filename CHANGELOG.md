@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-01
+
+### Fixed
+
+- Linux installer: when another package owns `/usr/bin/ffmpeg`, `install.sh` now stops and names that package, instead of letting `apt` fail halfway through the installation.
+
 ## [1.0.2] - 2026-11-02
 
 ### Changed
