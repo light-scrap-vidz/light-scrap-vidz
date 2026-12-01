@@ -77,6 +77,18 @@ install_pkgs() {
   fi
 }
 
+# check_ffmpeg_owner [path] — the .deb depends on the ffmpeg package. If another package owns
+# /usr/bin/ffmpeg, apt fails halfway and leaves packages unconfigured: stop before it starts.
+check_ffmpeg_owner() {
+  path="${1:-/usr/bin/ffmpeg}"
+  [ -e "$path" ] || return 0
+  owner="$(dpkg -S "$path" 2>/dev/null | head -1 | cut -d: -f1)" || owner=""
+  case "$owner" in
+    ""|ffmpeg) return 0 ;;
+  esac
+  die "the package '$owner' installs its own $path, which blocks the system ffmpeg package. Update '$owner' to a version that no longer does, or remove it (sudo apt-get remove $owner), then run this installer again."
+}
+
 install_runtime_deps() {
   if ! command -v ffmpeg >/dev/null 2>&1; then
     log "Installing ffmpeg…"
@@ -175,6 +187,7 @@ case "$(uname -s)" in
   Linux)
     [ "$(uname -m)" = "x86_64" ] \
       || die "Only x86_64 Linux builds are published (this machine is $(uname -m)). See https://github.com/$REPO/releases"
+    if command -v apt-get >/dev/null 2>&1; then check_ffmpeg_owner; fi
     install_runtime_deps
     if command -v apt-get >/dev/null 2>&1; then
       install_deb
