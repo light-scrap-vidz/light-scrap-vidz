@@ -22,6 +22,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: install.sh stops on a foreign ffmpeg owner
+        run: bash scripts/tests/install-ffmpeg-owner.test.sh
   rust:
     name: Rust tests
     runs-on: ubuntu-22.04
