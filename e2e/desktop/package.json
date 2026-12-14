@@ -6,6 +6,10 @@
     "test": "node --test --test-timeout=120000 app.e2e.mjs"
   },
   "devDependencies": {
-    "webdriverio": "^10.1.0"
+    "webdriverio": "^10.2.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "minimatch": "^11.0.13"
   }
 }

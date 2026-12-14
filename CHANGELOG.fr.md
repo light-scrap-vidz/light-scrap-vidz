@@ -5,6 +5,12 @@ La version anglaise est dans [CHANGELOG.md](CHANGELOG.md) — gardez les deux sy
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.0.4] - 2026-12-14
+
+### Modifié
+
+- Mise à jour des bibliothèques de l’application, dont celle qui sécurise ses connexions réseau.
+
 ## [Unreleased]
 
 ## [1.0.3] - 2026-12-01

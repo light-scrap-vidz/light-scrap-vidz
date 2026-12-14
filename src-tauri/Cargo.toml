@@ -1,6 +1,6 @@
 [package]
 name = "light-scrap-vidz"
-version = "1.0.3"
+version = "1.0.4"
 authors = ["Sikander RAVATE <r.sik@hotmail.fr>"]
 license = "MIT"
 repository = "https://github.com/light-scrap-vidz/light-scrap-vidz"
@@ -18,7 +18,7 @@ path = "src/main.rs"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2" }
+tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 tauri-plugin-notification = "2"
 tauri-plugin-opener = "2"
@@ -30,7 +30,7 @@ serde_json = "1"
 tokio = { version = "1", features = ["macros", "process", "io-util", "sync", "time", "rt-multi-thread", "fs", "net"] }
 regex = "1"
 reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "system-proxy"] }
-rustls = { version = "0.23", default-features = false, features = ["ring"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs"] }
 url = "2"
 percent-encoding = "2"
 sha2 = "0.11"
@@ -57,4 +57,4 @@ panic = "abort"
 strip = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
-gtk = "0.18"
+gtk = "0.19"
