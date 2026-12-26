@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- The macOS app is now signed as a whole, so macOS is less likely to block it.
+
 ## [1.0.4] - 2026-12-14
 
 ### Changed

@@ -13,6 +13,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Unreleased]
 
+### Corrigé
+
+- L’application macOS est désormais signée en entier : macOS risque moins de la bloquer.
+
 ## [1.0.3] - 2026-12-01
 
 ### Corrigé
