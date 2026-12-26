@@ -2049,7 +2049,7 @@ dependencies = [
 
 [[package]]
 name = "light-scrap-vidz"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "gtk",
  "libc",
